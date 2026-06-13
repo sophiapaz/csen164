@@ -1,0 +1,41 @@
+<% if notice.present? %>
+  <p class="notice"><%= notice %></p>
+<% end %>
+
+<% content_for :title, "Products" %>
+
+<h1>Products</h1>
+
+<%= form_with url: products_path, method: :get, local: true, class: "search-form" do |form| %>
+  <%= form.text_field :search,
+        value: params[:search],
+        placeholder: "Search by name...",
+        class: "search-input" %>
+
+  <%= form.submit "Search", class: "search-button" %>
+
+  <% if params[:search].present? %>
+    <%= link_to "Clear", products_path, class: "clear-link" %>
+  <% end %>
+<% end %>
+
+<div id="products">
+  <% @products.each do |product| %>
+    <div class="product-card">
+      <%= render product %>
+
+      <div class="product-actions">
+        <%= link_to "View product", product, class: "view-product-link" %>
+
+        <%= button_to "♡ Add to Wishlist",
+              favorites_path(product_id: product.id),
+              method: :post,
+              class: "wishlist-button" %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<% if current_user&.admin? %>
+  <%= link_to "New product", new_product_path, class: "new-product-link" %>
+<% end %>

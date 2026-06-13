@@ -1,0 +1,21 @@
+<h1>Your Wishlist</h1>
+<p style="color: green;"><%= notice %></p>
+<p style="color: red;"><%= alert %></p>
+
+<% if @favorite_products.empty? %>
+    <p>Your wishlist is currently empty.</p>
+<% else %>
+    <% @favorite_products.each do |product| %>
+        <div style="border: 1px solid #ddd; padding: 10px; margin-bottom: 10px;">
+            <h3><%= product.name %></h3>
+            <p>Price: $<%= product.price %></p>
+            <%= link_to "View Product", product_path(product) %> | 
+            
+            <% favorite_record = Favorite.find_by(user_id: session[:user_id], product_id: product.id) %>
+            <%= link_to "Remove from Wishlist", favorite_path(favorite_record), data: { turbo_method: :delete } %>
+        </div>
+    <% end %>
+<% end %>
+
+<br>
+<%= link_to "Continue Shopping", "/products" %>

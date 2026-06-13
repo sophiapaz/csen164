@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Store" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Store">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class=" <%= controller.controller_name %>">
+    <div id = "banner">
+      <%= image_tag("logo.png") %>
+      <%= "Pingu's Blue Store" %>
+
+      <nav class="main-nav">
+        <%= link_to "Home", "/", class: "nav-link" %>
+        <%= link_to "Products", "/products", class: "nav-link" %>
+
+        <% if session[:user_id] %>
+          <% current_user = User.find_by(id: session[:user_id]) %>
+
+          <%= link_to "Order History", "/orders", class: "nav-link" %>
+          <%= link_to "Wishlist", "/wishlist", class: "nav-link" %>
+          <span class="nav-text" style="margin-left: 1.5rem; color: #2a3b4c;">
+            User: <strong><%= current_user&.userid %></strong>
+          </span>
+          <%= link_to "Log Out", "/logout", class: "nav-link" %>
+        <% else %>
+          <%= link_to "Log In", "/login", class: "nav-link" %>
+          <%= link_to "Sign Up", "/signup", class: "nav-link" %>
+        <% end %>
+      </nav>
+    </div>
+
+    <div id="columns">
+      <div id="side">
+        <h2>Cart</h2>
+        <%= render @cart if @cart %>
+      </div>
+
+      <div id="main">
+        <%= yield %>
+      </div>
+    </div>
+  </body>
+</html>

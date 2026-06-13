@@ -1,0 +1,22 @@
+<p style="color: green"><%= notice %></p>
+
+<h1>Order History</h1>
+
+<% if @orders.empty? %>
+  <p>You haven't placed any orders yet!</p>
+<% else %>
+  <div id="orders-list">
+    <% @orders.each do |order| %>
+      <div style="border: 1px solid #ccc; padding: 15px; margin-bottom: 15px; border-radius: 5px;">
+        <%= render order %>
+        
+        <p style="margin-top: 10px;">
+          <%= link_to "View Full Order Details", order, style: "color: #007bff; text-decoration: none;" %>
+        </p>
+      </div>
+    <% end %>
+  </div>
+<% end %>
+
+<br>
+<%= link_to "Continue Shopping", "/products" %>

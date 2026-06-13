@@ -1,0 +1,41 @@
+<h1>Sign Up</h1>
+
+<%= form_with model: @user, url: "/signup", local: true do |form| %>
+
+<% if @user.errors.any? %>
+    <div style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 20px;">
+        <h4>There were errors creating your account:</h4>
+        <ul>
+            <% @user.errors.full_messages.each do |message| %>
+                <li><%= message %></li>
+            <% end %>
+        </ul>
+    </div>
+<% end %>
+
+<div>
+    <%= form.label :userid, "Username:" %><br>
+    <%= form.text_field :userid, required: true %>
+</div>
+
+<br>
+
+<div>
+    <%= form.label :password, "Password:" %><br>
+    <%= form.password_field :password, required: true %>
+</div>
+
+<br>
+
+<div>
+    <%= form.label :password_confirmation, "Confirm Password:" %><br>
+    <%= form.password_field :password_confirmation, required: true %>
+</div>
+
+<br>
+
+<div>
+    <%= form.submit "Create My Account" %>
+</div>
+
+<% end %>
